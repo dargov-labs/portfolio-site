@@ -1,0 +1,95 @@
+/* Colors and fonts used across the site. Change them here. */
+:root{
+  color-scheme:light;
+  --light:#ebe7de;   /* main background */
+  --dark:#e5e1d5;    /* alternate band background */
+  --ink:#1a1a1a;     /* headlines */
+  --body:#857f78;    /* paragraph text */
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--light);color:var(--body);font:17px/1.7 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+
+/* Top bar */
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,32px);background:color-mix(in srgb,var(--light) 88%,transparent);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:20px;text-decoration:none;color:var(--ink);font:700 20px var(--serif);letter-spacing:-.01em}
+.brand img{height:30px;width:auto}
+.nav nav{display:flex;gap:clamp(14px,2.5vw,32px)}
+.nav nav a{text-decoration:none;color:#4a4744;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+
+/* Bands */
+.band{padding:clamp(56px,9vw,120px) clamp(16px,5vw,64px)}
+.light{background:var(--light)}
+.dark{background:var(--dark)}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0}
+h2{font-weight:700;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-.02em}
+p{margin:20px 0 0}
+
+/* Hero */
+.hero{text-align:center;padding-top:24px}
+.hero .art{width:min(420px,70vw);margin:0 auto 24px}
+.hero h1{font-weight:300;font-size:clamp(34px,5vw,64px);line-height:1.15;letter-spacing:-.02em;max-width:1100px;margin:0 auto}
+.pill{font-style:italic;font-weight:400;padding:0 .25em;border-radius:.6em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pill.yellow{background:#f3e7bf}
+.pill.blue{background:#d6e2ea}
+
+/* Image + text rows */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:center;max-width:1240px;margin:0 auto}
+.split .art{width:min(440px,100%);justify-self:center}
+.flip .art{order:2}
+.copy{max-width:560px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.flip .art{order:0}.copy{text-align:left}}
+
+/* Centered sections */
+.center{text-align:center}
+.center .art{width:min(460px,80vw);margin:0 auto 40px}
+.center .art.small{width:min(260px,60vw)}
+.center p{max-width:720px;margin-inline:auto}
+.center h2{max-width:900px;margin-inline:auto}
+
+/* Soft edges and a gentle float on the clay pictures */
+.art{-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* Links that open a video */
+button.link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+button.link:hover{color:var(--ink)}
+
+/* Contact buttons */
+.socials{display:flex;justify-content:center;gap:56px;margin-top:48px}
+.socials a{display:grid;justify-items:center;gap:14px;text-decoration:none;font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+.blob{display:grid;place-items:center;width:116px;height:116px;border-radius:55% 45% 50% 50%/50% 55% 45% 50%;background:#f1efea;box-shadow:inset 0 0 0 3px #fff,0 10px 24px rgba(0,0,0,.08);transition:transform .2s}
+.blob.b2{border-radius:48% 52% 45% 55%/55% 45% 55% 45%}
+.socials a:hover .blob{transform:translateY(-4px)}
+.blob svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Footer */
+footer{border-top:1px solid #dcd7cc;text-align:center;padding:48px 16px 40px}
+footer img{height:36px;width:auto;margin:0 auto}
+footer p{margin-top:20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+
+/* Video pop-ups */
+dialog{width:min(860px,94vw);max-height:92vh;border:0;border-radius:28px;padding:clamp(20px,4vw,40px);background:var(--light);color:var(--body);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(30,28,25,.55);backdrop-filter:blur(4px)}
+dialog h3{font-size:clamp(26px,3.4vw,40px);font-weight:700;line-height:1.1;margin:6px 0 20px;padding-right:40px}
+.eyebrow{margin:0;font-size:13px;color:#a39d95}
+.close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--dark);font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+.video{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#d9d4c9}
+.video iframe{width:100%;height:100%;border:0}
+.open{display:inline-block;margin-top:12px;font-size:14px}
+.stats{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats li{background:var(--dark);border-radius:16px;padding:16px;font-size:13px}
+.stats b{display:block;font:700 26px var(--serif);color:var(--ink)}
+.tags{font-size:13px;word-spacing:.6em}
+
+/* Fade in on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}

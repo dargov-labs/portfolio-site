@@ -76,7 +76,7 @@ p{margin:20px 0 0}
 .float{animation:float 5s ease-in-out infinite;will-change:transform}
 .split .float{animation-delay:-1.2s}
 .flip .float{animation-delay:-2.5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes float{0%,100%{transform:translateY(10px)}50%{transform:translateY(-10px)}}
 
 /* Links that open a video */
 button.link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}

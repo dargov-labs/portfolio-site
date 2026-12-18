@@ -4,46 +4,60 @@
   --light:#ebe7de;   /* main background */
   --dark:#e5e1d5;    /* alternate band background */
   --ink:#1a1a1a;     /* headlines */
-  --body:#857f78;    /* paragraph text */
+  --body:#8f8981;    /* paragraph text */
   --serif:"Fraunces",Georgia,serif;
   --sans:"Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--light);color:var(--body);font:17px/1.7 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--light);color:var(--body);font:18px/1.75 var(--sans);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{color:var(--ink)}
 
 /* Top bar */
-.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,32px);background:color-mix(in srgb,var(--light) 88%,transparent);backdrop-filter:blur(8px)}
-.brand{display:flex;align-items:center;gap:20px;text-decoration:none;color:var(--ink);font:700 20px var(--serif);letter-spacing:-.01em}
-.brand img{height:30px;width:auto}
-.nav nav{display:flex;gap:clamp(14px,2.5vw,32px)}
-.nav nav a{text-decoration:none;color:#4a4744;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,2.4vw,36px);background:color-mix(in srgb,var(--light) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:22px;text-decoration:none;color:var(--ink);font:800 21px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.brand img{height:28px;width:auto}
+.nav nav{display:flex;gap:32px}
+.nav nav a{text-decoration:none;color:#4a4744;font-size:14px;line-height:1;letter-spacing:.15em;text-transform:uppercase}
+.nav nav a:hover{color:var(--ink)}
+.menu{display:none}
 
-/* Bands */
-.band{padding:clamp(56px,9vw,120px) clamp(16px,5vw,64px)}
+/* Phones: the links fold into a Menu button */
+@media(max-width:720px){
+  .nav{padding:16px 20px}
+  .brand{gap:14px;font-size:19px}
+  .brand img{height:24px}
+  .menu{display:block;font:500 12px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid #cfc9bd;border-radius:999px;padding:10px 16px;cursor:pointer}
+  .nav nav{display:none;position:absolute;top:100%;right:20px;flex-direction:column;gap:0;min-width:180px;padding:8px;background:var(--light);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.12)}
+  .nav.open nav{display:flex}
+  .nav nav a{padding:14px 16px;border-radius:12px}
+  .nav nav a:hover{background:var(--dark)}
+}
+
+/* Bands (each section runs the full width of the page) */
+.band{padding:clamp(64px,9vw,128px) clamp(20px,5vw,64px)}
 .light{background:var(--light)}
 .dark{background:var(--dark)}
 h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0}
-h2{font-weight:700;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(36px,4.2vw,58px);line-height:1.02;letter-spacing:-.025em}
 p{margin:20px 0 0}
 
 /* Hero */
-.hero{text-align:center;padding-top:24px}
-.hero .art{width:min(420px,70vw);margin:0 auto 24px}
-.hero h1{font-weight:300;font-size:clamp(34px,5vw,64px);line-height:1.15;letter-spacing:-.02em;max-width:1100px;margin:0 auto}
-.pill{font-style:italic;font-weight:400;padding:0 .25em;border-radius:.6em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero{text-align:center;padding-top:clamp(24px,6vw,96px)}
+.hero .art{width:min(400px,72vw);margin:0 auto clamp(24px,4vw,48px)}
+.hero h1{font-weight:300;font-size:clamp(38px,5.2vw,76px);line-height:1.2;letter-spacing:-.025em;max-width:820px;margin:0 auto}
+.pill{display:inline-block;font-style:italic;font-weight:400;padding:0 .22em;border-radius:.5em;white-space:nowrap}
 .pill.yellow{background:#f3e7bf}
 .pill.blue{background:#d6e2ea}
 
 /* Image + text rows */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:center;max-width:1240px;margin:0 auto}
-.split .art{width:min(440px,100%);justify-self:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1280px;margin:0 auto}
+.split .art{width:min(460px,100%);justify-self:center}
 .flip .art{order:2}
-.copy{max-width:560px}
-@media(max-width:760px){.split{grid-template-columns:1fr}.flip .art{order:0}.copy{text-align:left}}
+.copy{max-width:600px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.flip .art{order:0}.split .art{width:min(400px,88%)}}
 
 /* Centered sections */
 .center{text-align:center}
@@ -52,10 +66,11 @@ p{margin:20px 0 0}
 .center p{max-width:720px;margin-inline:auto}
 .center h2{max-width:900px;margin-inline:auto}
 
-/* Soft edges and a gentle float on the clay pictures */
-.art{-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
-.float{animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
+/* Clay pictures gently float up and down */
+.float{animation:float 5s ease-in-out infinite;will-change:transform}
+.split .float{animation-delay:-1.2s}
+.flip .float{animation-delay:-2.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 
 /* Links that open a video */
 button.link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -91,5 +106,5 @@ dialog h3{font-size:clamp(26px,3.4vw,40px);font-weight:700;line-height:1.1;margi
 /* Fade in on scroll */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.float{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}

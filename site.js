@@ -40,8 +40,8 @@
     for (let i = 0; i < n; i++) {
       const b = document.createElement('span');
       b.className = 'clay' + (i ? ' small' : '');
-      const size = i ? 10 + Math.random() * 10 : 26 + Math.random() * 16;
-      const ang = Math.random() * Math.PI * 2, dist = i ? 22 + Math.random() * 16 : 0;
+      const size = i ? 12 + Math.random() * 12 : 34 + Math.random() * 22;
+      const ang = Math.random() * Math.PI * 2, dist = i ? 30 + Math.random() * 20 : 0;
       b.style.left = (e.pageX + Math.cos(ang) * dist) + 'px';
       b.style.top = (e.pageY + Math.sin(ang) * dist) + 'px';
       b.style.setProperty('--s', size + 'px');

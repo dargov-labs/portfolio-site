@@ -3,11 +3,11 @@
   const nav = document.querySelector('.nav');
   const menu = nav.querySelector('.menu');
   menu.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+    const open = nav.classList.toggle('is-open');
     menu.setAttribute('aria-expanded', open);
   });
   for (const a of nav.querySelectorAll('nav a')) {
-    a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); });
+    a.addEventListener('click', () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', false); });
   }
 
   for (const b of document.querySelectorAll('[data-video]')) {

@@ -27,3 +27,29 @@
     el.classList.add('reveal'); io.observe(el);
   }
 }
+
+// Fun: clicking empty space drops a few clay blobs that melt away.
+{
+  const colors = ['#e8604c', '#2fa7a0', '#f2c14e', '#5aa9e6', '#8cc152', '#f08bb4', '#f39a3d'];
+  const skip = 'a, button, img, input, textarea, select, label, dialog, nav, .menu, iframe';
+  document.addEventListener('click', e => {
+    if (e.button !== 0 || e.target.closest(skip)) return;
+    if (window.getSelection && String(window.getSelection())) return;
+    const pick = () => colors[Math.floor(Math.random() * colors.length)];
+    const n = 1 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement('span');
+      b.className = 'clay' + (i ? ' small' : '');
+      const size = i ? 10 + Math.random() * 10 : 26 + Math.random() * 16;
+      const ang = Math.random() * Math.PI * 2, dist = i ? 22 + Math.random() * 16 : 0;
+      b.style.left = (e.pageX + Math.cos(ang) * dist) + 'px';
+      b.style.top = (e.pageY + Math.sin(ang) * dist) + 'px';
+      b.style.setProperty('--s', size + 'px');
+      b.style.setProperty('--c', pick());
+      b.style.setProperty('--r', Math.round(Math.random() * 360) + 'deg');
+      b.style.animationDelay = (i * 0.05) + 's, ' + (2.2 + i * 0.05) + 's';
+      document.body.appendChild(b);
+      b.addEventListener('animationend', ev => { if (ev.animationName === 'melt') b.remove(); });
+    }
+  });
+}

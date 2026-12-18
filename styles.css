@@ -115,3 +115,20 @@ dialog h3{font-size:clamp(26px,3.4vw,40px);font-weight:700;line-height:1.1;margi
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Clay mouse arrow (mouse only), teal over things you can click */
+@media(hover:hover) and (pointer:fine){
+  html,body{cursor:url("images/cursor.svg?v=13") 6 5,auto}
+  a,button,[data-video],.art,label{cursor:url("images/cursor-link.svg?v=13") 6 5,pointer}
+}
+
+/* Clay blobs that pop up where someone clicks empty space, then melt away */
+.clay{position:absolute;z-index:4;pointer-events:none;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius:58% 42% 51% 49% / 47% 56% 44% 53%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 34%),radial-gradient(circle at 65% 72%,rgba(0,0,0,.18),transparent 55%),var(--c);
+  box-shadow:inset -3px -5px 8px rgba(0,0,0,.18),inset 3px 4px 6px rgba(255,255,255,.35),0 8px 14px -6px rgba(60,40,20,.35);
+  rotate:var(--r);animation:splat .45s cubic-bezier(.3,1.6,.5,1) both,melt .7s ease-in 2.2s forwards}
+.clay.small{border-radius:50% 46% 54% 50%}
+@keyframes splat{0%{transform:scale(0,0)}60%{transform:scale(1.18,.82)}100%{transform:scale(1,1)}}
+@keyframes melt{to{transform:scale(.6,.35) translateY(30%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.clay{animation:melt .7s ease-in 2.2s forwards}}

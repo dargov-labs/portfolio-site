@@ -69,7 +69,8 @@ p{margin:20px 0 0}
 /* Soften the picture edges so they blend into the page (not the tilted portrait card) */
 .art:not(.card){-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
 
-.art.card{-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.art.card{rotate:-5deg;border-radius:3px;box-shadow:0 34px 60px -24px rgba(70,58,38,.38),0 8px 18px -8px rgba(70,58,38,.18);transition:rotate .5s ease}
+.art.card:hover{rotate:-1.5deg}
 
 /* Clay pictures gently float up and down */
 .float{animation:float 5s ease-in-out infinite;will-change:transform}

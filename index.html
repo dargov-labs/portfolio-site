@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,800;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body id="top">
 
@@ -114,45 +114,78 @@
      Each one opens from a link above with the matching data-video name.
      ========================================================= -->
 
-<dialog id="v-highlights">
-  <button class="close" aria-label="Close">×</button>
-  <p class="eyebrow">Event video highlights</p>
-  <h3>TikTok: World Cup Match Day Market</h3>
+<dialog id="v-highlights" aria-labelledby="v-highlights-t">
+  <div class="vtop">
+    <div>
+      <p class="eyebrow"><em class="pill yellow">Event video highlights</em></p>
+      <h3 id="v-highlights-t">TikTok: World Cup Match Day Market</h3>
+    </div>
+    <button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
   <div class="video"><iframe src="https://drive.google.com/file/d/1syXlcTR7EAP1u8mYkDC7rhh77Ulk2GCf/preview" allow="autoplay; fullscreen" title="World Cup highlights video"></iframe></div>
-  <a class="open" href="https://drive.google.com/file/d/1syXlcTR7EAP1u8mYkDC7rhh77Ulk2GCf/view" target="_blank" rel="noopener">Open the video in Google Drive</a>
-  <p>Spearheaded an integrated World Cup brand activation to showcase how TikTok drives commerce and cultural relevance for small, mid-market, and enterprise clients during peak shopping moments.</p>
-  <ul class="stats">
-    <li><b>13</b>Brand partners</li><li><b>1,000+</b>Attendees</li><li><b>35</b>Top creators</li><li><b>2M+</b>DOOH impressions</li>
-  </ul>
-  <p class="tags">#TikTokShop #WorldCup #MatchDayMarket #AmericanDream #LiveCommerce</p>
+  <div class="vbody">
+    <div>
+      <p>Spearheaded an integrated World Cup brand activation to showcase how TikTok drives commerce and cultural relevance for small, mid-market, and enterprise clients during peak shopping moments.</p>
+      <a class="open" href="https://drive.google.com/file/d/1syXlcTR7EAP1u8mYkDC7rhh77Ulk2GCf/view" target="_blank" rel="noopener">Open in Google Drive ↗</a>
+    </div>
+    <ul class="stats">
+      <li><b>13</b>Brand partners</li>
+      <li><b>1,000+</b>Attendees</li>
+      <li><b>35</b>Top creators</li>
+      <li><b>2M+</b>DOOH impressions</li>
+    </ul>
+  </div>
+  <ul class="tags"><li>#TikTokShop</li><li>#WorldCup</li><li>#MatchDayMarket</li><li>#AmericanDream</li><li>#LiveCommerce</li></ul>
 </dialog>
 
-<dialog id="v-bts">
-  <button class="close" aria-label="Close">×</button>
-  <p class="eyebrow">Behind the scenes build</p>
-  <h3>Behind The Scenes: Fabrication &amp; Build</h3>
+<dialog id="v-bts" aria-labelledby="v-bts-t">
+  <div class="vtop">
+    <div>
+      <p class="eyebrow"><em class="pill blue">Behind the scenes build</em></p>
+      <h3 id="v-bts-t">Behind The Scenes: Fabrication &amp; Build</h3>
+    </div>
+    <button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
   <div class="video"><iframe src="https://drive.google.com/file/d/1CHjRFRSYiN4y4aETL6bevFfbSXhXgw2r/preview" allow="autoplay; fullscreen" title="Behind the scenes video"></iframe></div>
-  <a class="open" href="https://drive.google.com/file/d/1CHjRFRSYiN4y4aETL6bevFfbSXhXgw2r/view" target="_blank" rel="noopener">Open the video in Google Drive</a>
-  <p>Complete behind-the-scenes look at the fabrication of the custom turf pitch, brand storefront pavilions, custom Subsoccer cage arenas, TikTok claw machines, and creator hospitality lounge.</p>
-  <ul class="stats">
-    <li><b>200+</b>Co-branded pieces</li><li><b>35</b>Top creators</li><li><b>13</b>Brand partners</li><li><b>329 Events</b>Fabrication partner</li>
-  </ul>
-  <p class="tags">#329Events #BehindTheScenes #EventFabrication #RetailFootprint #Subsoccer</p>
+  <div class="vbody">
+    <div>
+      <p>Complete behind-the-scenes look at the fabrication of the custom turf pitch, brand storefront pavilions, custom Subsoccer cage arenas, TikTok claw machines, and creator hospitality lounge.</p>
+      <a class="open" href="https://drive.google.com/file/d/1CHjRFRSYiN4y4aETL6bevFfbSXhXgw2r/view" target="_blank" rel="noopener">Open in Google Drive ↗</a>
+    </div>
+    <ul class="stats">
+      <li><b>200+</b>Co-branded pieces</li>
+      <li><b>35</b>Top creators</li>
+      <li><b>13</b>Brand partners</li>
+      <li><b>329 Events</b>Fabrication partner</li>
+    </ul>
+  </div>
+  <ul class="tags"><li>#329Events</li><li>#BehindTheScenes</li><li>#EventFabrication</li><li>#RetailFootprint</li><li>#Subsoccer</li></ul>
 </dialog>
 
-<dialog id="v-holiday">
-  <button class="close" aria-label="Close">×</button>
-  <p class="eyebrow">Holiday Emporium walkthrough</p>
-  <h3>TikTok: The Holiday Emporium</h3>
+<dialog id="v-holiday" aria-labelledby="v-holiday-t">
+  <div class="vtop">
+    <div>
+      <p class="eyebrow"><em class="pill yellow">Holiday Emporium walkthrough</em></p>
+      <h3 id="v-holiday-t">TikTok: The Holiday Emporium</h3>
+    </div>
+    <button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
   <div class="video"><iframe src="https://drive.google.com/file/d/151lL0h5WKmtOGxfltbdp_UNbGy4MHOKb/preview" allow="autoplay; fullscreen" title="Holiday Emporium walkthrough video"></iframe></div>
-  <a class="open" href="https://drive.google.com/file/d/151lL0h5WKmtOGxfltbdp_UNbGy4MHOKb/view" target="_blank" rel="noopener">Open the video in Google Drive</a>
-  <p>Step inside the holiday pop-up featuring the curated TikTok Shop discovery wall, Danger Booth photo experiences, Charlotte Cafe cocoa bar, Venmo prize wheel, and broadcast livestream stage.</p>
-  <ul class="stats">
-    <li><b>Grand Central</b>Retail pop-up</li><li><b>25+</b>Featured brands</li><li><b>100+ hrs</b>Live streams</li><li><b>360°</b>Omnichannel campaign reach</li>
-  </ul>
-  <p class="tags">#HolidayEmporium #GrandCentral #TikTokSmallBusiness #ExperientialRetail #LiveShopping</p>
+  <div class="vbody">
+    <div>
+      <p>Step inside the holiday pop-up featuring the curated TikTok Shop discovery wall, Danger Booth photo experiences, Charlotte Cafe cocoa bar, Venmo prize wheel, and broadcast livestream stage.</p>
+      <a class="open" href="https://drive.google.com/file/d/151lL0h5WKmtOGxfltbdp_UNbGy4MHOKb/view" target="_blank" rel="noopener">Open in Google Drive ↗</a>
+    </div>
+    <ul class="stats">
+      <li><b>Grand Central</b>Retail pop-up</li>
+      <li><b>25+</b>Featured brands</li>
+      <li><b>100+ hrs</b>Live streams</li>
+      <li><b>360°</b>Omnichannel campaign reach</li>
+    </ul>
+  </div>
+  <ul class="tags"><li>#HolidayEmporium</li><li>#GrandCentral</li><li>#TikTokSmallBusiness</li><li>#ExperientialRetail</li><li>#LiveShopping</li></ul>
 </dialog>
 
-<script src="site.js?v=14"></script>
+<script src="site.js?v=15"></script>
 </body>
 </html>

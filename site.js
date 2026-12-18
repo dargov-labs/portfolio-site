@@ -28,6 +28,20 @@
   }
 }
 
+// Phones: tapping a picture squishes it like clay, then it springs back.
+{
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const art of document.querySelectorAll('.art')) {
+    art.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch' || calm.matches || !art.animate) return;
+      art.animate(
+        [{ scale: '1 1' }, { scale: '1.12 .86' }, { scale: '.94 1.07' }, { scale: '1.03 .97' }, { scale: '1 1' }],
+        { duration: 650, easing: 'ease-out' }
+      );
+    });
+  }
+}
+
 // Fun: clicking empty space drops a few clay blobs that melt away.
 {
   const colors = ['#e8604c', '#2fa7a0', '#f2c14e', '#5aa9e6', '#8cc152', '#f08bb4', '#f39a3d'];

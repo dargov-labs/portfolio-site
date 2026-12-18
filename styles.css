@@ -120,6 +120,14 @@ html:has(dialog[open]){overflow:hidden}
   box-shadow:0 0 0 6px #f6f3ec,0 40px 70px -28px rgba(70,58,38,.5),0 10px 22px -10px rgba(70,58,38,.25);transition:rotate .5s ease}
 .video:hover,.video:focus-within{rotate:0deg}
 .video iframe{display:block;width:100%;height:100%;border:0}
+/* A clay dot covers Google's own pop-out button so visitors stay on the site */
+.video{position:relative}
+.video::after{content:"";position:absolute;top:0;right:5px;z-index:1;width:64px;height:64px;--c:#f2c14e;
+  border-radius:58% 42% 51% 49%/47% 56% 44% 53%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 34%),radial-gradient(circle at 65% 72%,rgba(0,0,0,.18),transparent 55%),var(--c);
+  box-shadow:inset -3px -5px 8px rgba(0,0,0,.18),inset 3px 4px 6px rgba(255,255,255,.35),0 8px 14px -6px rgba(0,0,0,.4)}
+#v-bts .video::after{--c:#5aa9e6}
+#v-holiday .video::after{--c:#e8604c}
 
 .vinfo{padding-right:28px}
 .eyebrow{margin:0;font:italic 400 17px/1.4 var(--serif);color:var(--ink)}

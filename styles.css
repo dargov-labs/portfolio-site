@@ -66,6 +66,9 @@ p{margin:20px 0 0}
 .center p{max-width:720px;margin-inline:auto}
 .center h2{max-width:900px;margin-inline:auto}
 
+/* Soften the picture edges so they blend into the page (not the tilted portrait card) */
+.art:not(.card){-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+
 /* Clay pictures gently float up and down */
 .float{animation:float 5s ease-in-out infinite;will-change:transform}
 .split .float{animation-delay:-1.2s}
